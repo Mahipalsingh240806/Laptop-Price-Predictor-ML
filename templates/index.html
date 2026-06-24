@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Laptop Price Predictor</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+        }
+
+        .container{
+            width: 900px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            margin-top: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        h1{
+            text-align: center;
+        }
+
+        select,input{
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button{
+            width: 100%;
+            padding: 12px;
+            background: green;
+            color: white;
+            border: none;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover{
+            background: darkgreen;
+        }
+
+        h2{
+            text-align: center;
+            color: green;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Laptop Price Predictor</h1>
+
+    <form action="/predict" method="POST">
+
+        <!-- Company -->
+
+        <select name="company">
+            {% for item in companies %}
+            <option value="{{ item }}"
+            {% if item == selected_company %}selected{% endif %}>
+                {{ item }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <!-- Type -->
+
+        <select name="typename">
+            {% for item in types %}
+            <option value="{{ item }}"
+            {% if item == selected_typename %}selected{% endif %}>
+                {{ item }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <!-- Inches -->
+
+        <input
+            type="number"
+            step="0.1"
+            name="inches"
+            placeholder="Screen Size"
+            value="{{ selected_inches if selected_inches else '' }}"
+        >
+
+        <!-- Screen -->
+
+        <select name="screen">
+            {% for item in screens %}
+            <option value="{{ item }}"
+            {% if item == selected_screen %}selected{% endif %}>
+                {{ item }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <!-- CPU -->
+
+        <select name="cpu">
+            {% for item in cpus %}
+            <option value="{{ item }}"
+            {% if item == selected_cpu %}selected{% endif %}>
+                {{ item }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <!-- RAM -->
+
+        <select name="ram">
+
+            <option value="2" {% if selected_ram=="2" %}selected{% endif %}>2</option>
+            <option value="4" {% if selected_ram=="4" %}selected{% endif %}>4</option>
+            <option value="6" {% if selected_ram=="6" %}selected{% endif %}>6</option>
+            <option value="8" {% if selected_ram=="8" %}selected{% endif %}>8</option>
+            <option value="12" {% if selected_ram=="12" %}selected{% endif %}>12</option>
+            <option value="16" {% if selected_ram=="16" %}selected{% endif %}>16</option>
+            <option value="24" {% if selected_ram=="24" %}selected{% endif %}>24</option>
+            <option value="32" {% if selected_ram=="32" %}selected{% endif %}>32</option>
+            <option value="64" {% if selected_ram=="64" %}selected{% endif %}>64</option>
+
+        </select>
+
+        <!-- Memory -->
+
+        <select name="memory">
+            {% for item in memories %}
+            <option value="{{ item }}"
+            {% if item == selected_memory %}selected{% endif %}>
+                {{ item }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <!-- GPU -->
+
+        <select name="gpu">
+            {% for item in gpus %}
+            <option value="{{ item }}"
+            {% if item == selected_gpu %}selected{% endif %}>
+                {{ item }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <!-- Operating System -->
+
+        <select name="opsys">
+            {% for item in opsys %}
+            <option value="{{ item }}"
+            {% if item == selected_opsys %}selected{% endif %}>
+                {{ item }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <!-- Weight -->
+
+        <input
+            type="number"
+            step="0.01"
+            name="weight"
+            placeholder="Weight"
+            value="{{ selected_weight if selected_weight else '' }}"
+        >
+
+        <button type="submit">
+            Predict Price
+        </button>
+
+    </form>
+
+    {% if prediction %}
+
+    <h2>
+        Predicted Price : ₹ {{ prediction }}
+    </h2>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
